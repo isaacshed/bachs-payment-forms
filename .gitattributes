@@ -6,3 +6,4 @@
 /.gitignore     export-ignore
 /.distignore    export-ignore
 /README.md      export-ignore
+/.wordpress-org export-ignore

@@ -3,3 +3,8 @@
 .bachs-pf-status-paid { background: #d1e7dd; color: #0a3622; }
 .bachs-pf-status-review { background: #fff3cd; color: #664d03; }
 .bachs-pf-status-failed, .bachs-pf-status-expired { background: #f8d7da; color: #58151c; }
+
+/* Amount boxes: room for large amounts in any currency (e.g. 150000.00). */
+#bachs-pf-settings input.small-text[inputmode="decimal"] {
+	width: 9em;
+}
