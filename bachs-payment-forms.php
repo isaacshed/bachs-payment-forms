@@ -3,7 +3,7 @@
  * Plugin Name: Bachs Payment Forms
  * Plugin URI: https://bachs.io/wordpress
  * Description: Create payment forms that collect one-time or recurring payments through Bachs: card, bank transfer, mobile money and crypto, in different currencies.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Bachs
  * Author URI: https://bachs.io
  * License: GPL-2.0-or-later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BACHS_PF_VERSION', '1.0.0' );
+define( 'BACHS_PF_VERSION', '1.0.1' );
 define( 'BACHS_PF_DB_VERSION', '1' );
 define( 'BACHS_PF_MAIN_FILE', __FILE__ );
 define( 'BACHS_PF_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );

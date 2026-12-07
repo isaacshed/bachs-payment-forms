@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bachs Payment Forms 1.0.0\n"
+"Project-Id-Version: Bachs Payment Forms 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bachs-payment-forms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1084,4 +1084,8 @@ msgstr ""
 
 #: includes/class-bachs-pf-webhook.php:505
 msgid "Duplicate payment"
+msgstr ""
+
+#: includes/class-bachs-pf-renderer.php
+msgid "Total"
 msgstr ""

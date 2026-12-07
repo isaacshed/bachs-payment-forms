@@ -279,7 +279,7 @@ class Bachs_PF_Fields {
 			case 'radio':
 			case 'checkbox':
 				if ( 'checkbox' === $field['type'] && empty( $field['options'] ) ) {
-					$html .= '<label><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . $required . '> ' . $label . '</label>';
+					$html .= '<label><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . $required . '> <span>' . $label . '</span></label>';
 					break;
 				}
 				$html .= '<fieldset><legend>' . $label . '</legend>';
