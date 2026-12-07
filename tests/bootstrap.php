@@ -184,6 +184,7 @@ function t_queue( $code, $body ) {
 function __( $t, $d = null ) { return $t; }
 function _n( $s, $p, $n, $d = null ) { return 1 === (int) $n ? $s : $p; }
 function esc_html__( $t, $d = null ) { return $t; }
+function esc_attr__( $t, $d = "" ) { return esc_attr( $t ); }
 function esc_html_e( $t, $d = null ) { echo $t; }
 function esc_html( $t ) { return htmlspecialchars( (string) $t, ENT_QUOTES, 'UTF-8' ); }
 function esc_attr( $t ) { return htmlspecialchars( (string) $t, ENT_QUOTES, 'UTF-8' ); }
@@ -232,6 +233,7 @@ function get_current_user_id() { return $GLOBALS['T']['user_id']; }
 function is_user_logged_in() { return $GLOBALS['T']['user_id'] > 0; }
 function wp_doing_ajax() { return false; }
 function wpautop( $t ) { return (string) $t; }
+function shortcode_unautop( $t ) { return (string) $t; }
 function do_shortcode( $t ) { return (string) $t; }
 
 function get_option( $k, $d = false ) { return array_key_exists( $k, $GLOBALS['T']['options'] ) ? $GLOBALS['T']['options'][ $k ] : $d; }

@@ -3,7 +3,7 @@ Contributors: bachs, isaacshed, geekydaniel
 Tags: payment form, donations, bachs, recurring payments, africa
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -68,6 +68,12 @@ Name and email are always collected. Add more fields anywhere in the form conten
 
 Supported types are text, email, tel, number, url, date, textarea, select, radio and checkbox.
 
+= Can I change the form's colour? =
+
+Yes. Forms use your theme's font and Bachs blue. To use your own colour, add this to your theme's Additional CSS:
+
+`.bachs-pf.bachs-pf { --bachs-pf-accent: #0a7d4f; --bachs-pf-accent-hover: #07603c; }`
+
 = Which currencies are supported? =
 
 Forms can be priced in USD, NGN, GHS, KES, MWK, RWF, TZS, UGX, XAF, XOF or ZMW. With Adaptive Pricing enabled in your Bachs dashboard, payers can also pay in their own local currency. Bachs settles the funds to your balance in USD, or NGN when enabled.
@@ -118,10 +124,18 @@ Refund payments from your Bachs dashboard. The payment record in WordPress keeps
 
 == Changelog ==
 
+= 1.0.1 =
+* New form design: a clean card with clear fields, selectable amounts, a labelled total and a full-width payment button, on any theme and screen size.
+* The page payers return to after paying matches the new design.
+* Fixed: uneven gaps around custom fields.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+A new, clean design for your payment forms. Check any custom CSS you added for the old one.
 
 = 1.0.0 =
 Initial release.

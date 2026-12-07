@@ -157,13 +157,15 @@ class Bachs_PF_Renderer {
 		// Description and custom fields from the form content.
 		self::$current_fields = Bachs_PF_Fields::definitions( $form->post_content );
 		self::$current_prefix = $prefix;
-		$content              = do_shortcode( wpautop( wp_kses_post( $form->post_content ) ) );
+		$content              = self::render_content( wp_kses_post( $form->post_content ) );
 		self::$current_fields = null;
 
 		$html .= '<div class="bachs-pf-intro">' . $content . '</div>';
 
+		$html .= '<div class="bachs-pf-row">';
 		$html .= self::input( $prefix . '-name', 'bachs_pf_name', __( 'Full name', 'bachs-payment-forms' ), 'text', $user->exists() ? $user->display_name : '', 'autocomplete="name"' );
 		$html .= self::input( $prefix . '-email', 'bachs_pf_email', __( 'Email', 'bachs-payment-forms' ), 'email', $user->exists() ? $user->user_email : '', 'autocomplete="email"' );
+		$html .= '</div>';
 
 		$html .= self::render_currency_choice( $prefix, $settings );
 		$html .= self::render_amount( $prefix, $settings );
@@ -177,14 +179,14 @@ class Bachs_PF_Renderer {
 		$html .= self::render_schedule( $prefix, $settings );
 
 		if ( '' !== $settings['terms_url'] ) {
-			$html .= '<div class="bachs-pf-field bachs-pf-terms"><label><input type="checkbox" name="bachs_pf_terms" value="1" required> ' . sprintf(
+			$html .= '<div class="bachs-pf-field bachs-pf-terms"><label><input type="checkbox" name="bachs_pf_terms" value="1" required> <span>' . sprintf(
 				/* translators: %s: terms URL */
 				wp_kses_post( __( 'I accept the <a href="%s" target="_blank" rel="noopener">terms</a>.', 'bachs-payment-forms' ) ),
 				esc_url( $settings['terms_url'] )
-			) . '</label></div>';
+			) . '</span></label></div>';
 		}
 
-		$html .= '<p class="bachs-pf-total" aria-live="polite"></p>';
+		$html .= '<p class="bachs-pf-total" data-label="' . esc_attr__( 'Total', 'bachs-payment-forms' ) . '" aria-live="polite"></p>';
 		$html .= '<div class="bachs-pf-message" role="alert" aria-live="assertive"></div>';
 
 		$html .= '<input type="hidden" name="action" value="bachs_pf_submit">';
@@ -198,6 +200,25 @@ class Bachs_PF_Renderer {
 		$html .= '</form></div>';
 
 		return $html;
+	}
+
+	/**
+	 * Format the form content and render its fields. Each field shortcode is moved onto its own
+	 * line first, so wpautop() doesn't leave empty paragraphs and line breaks around the fields.
+	 *
+	 * @param string $content
+	 * @return string
+	 */
+	protected static function render_content( $content ) {
+		$content = preg_replace_callback(
+			'/' . get_shortcode_regex( array( Bachs_PF_Fields::SHORTCODE ) ) . '/s',
+			function ( $match ) {
+				// Leave escaped shortcodes ([[bachs_field ...]]) where they are.
+				return '[' === $match[1] && ']' === $match[6] ? $match[0] : "\n\n" . $match[0] . "\n\n";
+			},
+			$content
+		);
+		return do_shortcode( shortcode_unautop( wpautop( $content ) ) );
 	}
 
 	/**
